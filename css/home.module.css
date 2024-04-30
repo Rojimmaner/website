@@ -1,0 +1,13 @@
+.backgroundPic{
+    background-image: url('/bg.png');
+    width: full;
+    height: full;
+}
+.backgroundPicR{
+    background-image: url('/bgR.png');
+    width: full;
+    height: full;
+}
+.iframeCar{
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}

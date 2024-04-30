@@ -1,113 +1,271 @@
-import Image from "next/image";
+"use client"
+import { React, useState } from 'react'
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import Style from "@/css/home.module.css"
+import Autoplay from "embla-carousel-autoplay"
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel"
 
-export default function Home() {
+export function Example() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-between p-24">
-      <div className="z-10 max-w-5xl w-full items-center justify-between font-mono text-sm lg:flex">
-        <p className="fixed left-0 top-0 flex w-full justify-center border-b border-gray-300 bg-gradient-to-b from-zinc-200 pb-6 pt-8 backdrop-blur-2xl dark:border-neutral-800 dark:bg-zinc-800/30 dark:from-inherit lg:static lg:w-auto  lg:rounded-xl lg:border lg:bg-gray-200 lg:p-4 lg:dark:bg-zinc-800/30">
-          Get started by editing&nbsp;
-          <code className="font-mono font-bold">app/page.js</code>
-        </p>
-        <div className="fixed bottom-0 left-0 flex h-48 w-full items-end justify-center bg-gradient-to-t from-white via-white dark:from-black dark:via-black lg:static lg:h-auto lg:w-auto lg:bg-none">
-          <a
-            className="pointer-events-none flex place-items-center gap-2 p-8 lg:pointer-events-auto lg:p-0"
-            href="https://vercel.com?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            By{" "}
-            <Image
-              src="/vercel.svg"
-              alt="Vercel Logo"
-              className="dark:invert"
-              width={100}
-              height={24}
-              priority
-            />
-          </a>
+    <Carousel
+      plugins={[
+        Autoplay({
+          delay: 2000,
+        }),
+      ]}
+    >
+      // ...
+    </Carousel>
+  )
+}
+
+const page = () => {
+
+  const [name, setName] = useState('');
+  const [surname, setSurname] = useState('');
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+  const [phone, setPhone] = useState('');
+  const [service, setService] = useState('');
+
+  const [formdata, setFormdata] = useState({
+    name: '',
+    email: '',
+    message: '',
+    phone: '',
+    service: '',
+  })
+
+
+  const handleSubmitt = async (e) => {
+    e.preventDefault();
+    let toastId = null;
+    console.log(formdata);
+    try {
+      toastId = toast.loading('Submitting...', {
+        position: "top-right",
+        autoClose: false,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "dark",
+      });
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        body: JSON.stringify(formdata),
+      })
+      console.log(response);
+      if (response.ok) {
+        toast.update(toastId, {
+          render: 'Information Submitted successfully',
+          type: 'success', // Use lowercase 'success' for react-toastify
+          isLoading: false,
+          autoClose: 3000,
+        });
+        setFormdata({
+          name: '',
+          surname: '',
+          email: '',
+          message: '',
+          phone: '',
+          service: '',
+        })
+      } else {
+        throw new Error('Network response was not ok.');
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const carousel = [
+    {
+      img: '/water.jpg',
+      title: 'Godrej Agrovet',
+    },
+    
+    {
+      img: '/samosa.jpg',
+      title: 'Godrej Agrovet',
+    },
+    {
+      img: '/chilli.jpg',
+      title: 'Godrej Agrovet',
+    },
+    {
+      img: '/gap.jpg',
+      title: 'Godrej Agrovet',
+    },
+    {
+      img: '/lights.jpg',
+      title: 'Godrej Agrovet',
+    },
+    {
+      img: '/jsaon.jpg',
+      title: 'Godrej Agrovet',
+    },
+    {
+      img: '/ladoo.jpg',
+      title: 'Godrej Agrovet',
+    },
+    {
+      img: '/mixer.jpg',
+      title: 'Godrej Agrovet',
+    },
+    {
+      img: '/marry.jpg',
+      title: 'Godrej Agrovet',
+    },
+    {
+      img: '/noodles.jpg',
+      title: 'Godrej Agrovet',
+    },
+    {
+      img: '/tiles.jpg',
+      title: 'Godrej Agrovet',
+    },
+    {
+      img: '/parcel.jpg',
+      title: 'Godrej Agrovet',
+    },
+  ]
+
+
+
+  return (
+    <div className={`bg-[#021F3F]`}>
+      <ToastContainer
+        position="top-right"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop
+        closeOnClick
+        rtl
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="dark"
+      />
+      <div className={`${Style.backgroundPicR}`}>
+        <div className="relative p-14">
+          {/* left */}
+          <div className="flex justify-start " >
+            <div className="">
+              <img src="/plate.png" alt="" />
+            </div>
+            <div className="pl-5 flex flex-col items-start justify-between w-full">
+
+              <div className="flex gap-4">
+                <img src="/ps.png" alt="" className='w-16' />
+                <img src="/adobe.png" alt="" className='w-16' />
+              </div>
+
+              <div className=" w-[600px]  text-white text-lg">
+                <p>As a graphic designer, I specialize in turning concepts and ideas into eye-catching graphics. With a sharp eye for detail and a love of creativity, I seek to create unique and striking graphics that capture audiences and successfully deliver concepts. Whether it's branding, graphics, or digital media, I strive to bring innovation and visual perfection to every project I work on.
+                </p>
+              </div>
+              <div className="flex items-end justify-between  w-full">
+                <img src="/rojim.png" alt="" className='' />
+                <div className="flex flex-col items-end  gap-[70px] justify-between">
+                  <div className="">
+                    <h2 className='text-[36px] text-white p-4 cursor-pointer relative inline-flex h-fit w-fit rounded-full border border-blue-100/20 bg-blue-200/10 outline-none ring-[blue-300] transition-colors after:absolute after:inset-0 after:-z-10 after:animate-pulse after:rounded-full after:bg-blue-100 after:bg-opacity-0 after:blur-md after:transition-all after:duration-500 hover:border-blue-200/40 hover:text-blue-300 after:hover:bg-opacity-15 focus:ring-2'>Download CV</h2>
+                  </div>
+                  <h2 className='text-[100px] font-black text-white  leading-[72px]'>ROJIM MANER</h2>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          {/* right */}
+          <div className="absolute right-14 top-14">
+            <img src="/design1.png" alt="" className='' />
+          </div>
+          <div className="absolute top-[410px] left-[630px]">
+            <img src="/Vector.png" alt="" />
+          </div>
+
         </div>
       </div>
+      <div className={`${Style.backgroundPic} `}>
+        <div className="container px-5 py-4 mx-auto mb-10 ">
+          <div className=" px-4 flex flex-col ">
 
-      <div className="relative flex place-items-center before:absolute before:h-[300px] before:w-full sm:before:w-[480px] before:-translate-x-1/2 before:rounded-full before:bg-gradient-radial before:from-white before:to-transparent before:blur-2xl before:content-[''] after:absolute after:-z-20 after:h-[180px] after:w-full sm:after:w-[240px] after:translate-x-1/3 after:bg-gradient-conic after:from-sky-200 after:via-blue-200 after:blur-2xl after:content-[''] before:dark:bg-gradient-to-br before:dark:from-transparent before:dark:to-blue-700 before:dark:opacity-10 after:dark:from-sky-900 after:dark:via-[#0141ff] after:dark:opacity-40 before:lg:h-[360px] z-[-1]">
-        <Image
-          className="relative dark:drop-shadow-[0_0_0.3rem_#ffffff70] dark:invert"
-          src="/next.svg"
-          alt="Next.js Logo"
-          width={180}
-          height={37}
-          priority
-        />
+            <h2 className='text-xl font-bold pt-6 pb-4 text-center mb-2 text-white'>A Showcase of My Recent Works</h2>
+            <Carousel
+              opts={{
+                align: "start",
+              }}
+              className="w-full"
+              plugins={[
+                Autoplay({
+                  delay: 2000,
+                }),
+              ]}
+            >
+              <CarouselContent>
+                {carousel.map((items, index) => (
+                  <CarouselItem key={index} className=" flex items-center md:basis-1/3 lg:basis-1/4">
+                    <div className="p-1  rounded-lg">
+                      {/* <div className='text-end'>
+                    <BiCart className='m-1 inline' />
+                    <FaInstagram className='m-1 inline' />
+                  </div> */}
+                      <h2 className='text-center text-lg mx-auto p-2 text-white'>{items.title}</h2>
+                      <img src={items.img} className=" mx-auto rounded-md w-full h-full" />
+
+                      {/* <h2 className='text-center mx-auto'>{items.price}</h2> */}
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+
+            </Carousel>
+
+          </div>
+        </div>
+        <form onSubmit={handleSubmitt} className={`${Style.skewr} text-xl w-full  text-white rounded-md px-16 py-5`}>
+          <div className={`grid grid-cols-3  gap-4   p-2`}>
+            <div className={`w-full bg-transparent p-2 cursor-pointer relative inline-flex h-fit rounded-full border border-blue-100/20  outline-none ring-[blue-300] transition-colors after:absolute after:inset-0 after:-z-10 after:animate-pulse after:rounded-full after:bg-blue-100 after:bg-opacity-0 after:blur-lg after:transition-all after:duration-500 hover:border-blue-200/40 hover:text-blue-300 after:hover:bg-opacity-15 focus:ring-2`}>
+              <input type="text" name='name' onChange={(e) => setFormdata({ ...formdata, name: e.target.value })} placeholder='Name' className={`w-full bg-transparent p-2`} />
+            </div>
+            <div className={`w-full bg-transparent p-2 cursor-pointer relative inline-flex h-fit rounded-full border border-blue-100/20  outline-none ring-[blue-300] transition-colors after:absolute after:inset-0 after:-z-10 after:animate-pulse after:rounded-full after:bg-blue-100 after:bg-opacity-0 after:blur-lg after:transition-all after:duration-500 hover:border-blue-200/40 hover:text-blue-300 after:hover:bg-opacity-15 focus:ring-2`}>
+              <input type="email" name='email' onChange={(e) => setFormdata({ ...formdata, email: e.target.value })} placeholder='Email' className={`w-full bg-transparent p-2`} />
+            </div>
+            <div className={`w-full bg-transparent p-2 cursor-pointer relative inline-flex h-fit rounded-full border border-blue-100/20  outline-none ring-[blue-300] transition-colors after:absolute after:inset-0 after:-z-10 after:animate-pulse after:rounded-full after:bg-blue-100 after:bg-opacity-0 after:blur-lg after:transition-all after:duration-500 hover:border-blue-200/40 hover:text-blue-300 after:hover:bg-opacity-15 focus:ring-2`}>
+              <input type="tel" name='phone' onChange={(e) => setFormdata({ ...formdata, phone: e.target.value })} placeholder='Tel No.' className={`w-full bg-transparent p-2`} />
+            </div>
+            <div className="col-span-3 w-full bg-transparent p-2 cursor-pointer relative inline-flex h-fit rounded-full border border-blue-100/20  outline-none ring-[blue-300] transition-colors after:absolute after:inset-0 after:-z-10 after:animate-pulse after:rounded-full after:bg-blue-100 after:bg-opacity-0 after:blur-lg after:transition-all after:duration-500 hover:border-blue-200/40 hover:text-blue-300 after:hover:bg-opacity-15 focus:ring-2">
+              <select className={`bg-transparent w-full p-2`} defaultValue={'nothing'} onChange={(e) => setFormdata({ ...formdata, service: e.target.value })} name='service'>
+                <option value="nothing" className='bg-[#021F3F]' disabled >Choose Service</option>
+                <option value="Graphic Design" className='bg-[#021F3F]'>Graphic Design</option>
+                <option value="Motion Graphics" className='bg-[#021F3F]'>Motion Graphics</option>
+                <option value="Video Editing" className='bg-[#021F3F]'>Video Editing</option>
+                <option value="Illustrations" className='bg-[#021F3F]'>Illustrations</option>
+                <option value="3D Models" className='bg-[#021F3F]'>3D Models</option>
+              </select>
+            </div>
+            <div className="col-span-3 row-start-3 w-full bg-transparent p-2 cursor-pointer relative inline-flex h-fit rounded-full border border-blue-100/20  outline-none ring-[blue-300] transition-colors after:absolute after:inset-0 after:-z-10 after:animate-pulse after:rounded-full after:bg-blue-100 after:bg-opacity-0 after:blur-lg after:transition-all after:duration-500 hover:border-blue-200/40 hover:text-blue-300 after:hover:bg-opacity-15 focus:ring-2">
+              <textarea rows="2" name='message' onChange={(e) => setFormdata({ ...formdata, message: e.target.value })} placeholder='Message' className={`bg-transparent w-full r p-2 `}></textarea>
+            </div>
+            <div className="mt-10 ">
+              <button className={`${Style.radBorder} text-lg  p-4 cursor-pointer relative inline-flex h-fit w-fit rounded-full border border-blue-100/20 bg-blue-200/10 outline-none ring-[blue-300] transition-colors after:absolute after:inset-0 after:-z-10 after:animate-pulse after:rounded-full after:bg-blue-100 after:bg-opacity-0 after:blur-md after:transition-all after:duration-500 hover:border-blue-200/40 hover:text-blue-300 after:hover:bg-opacity-15 focus:ring-2`} type='submit'>Enquire Now</button>
+            </div>
+          </div>
+        </form>
+
       </div>
-
-      <div className="mb-32 grid text-center lg:max-w-5xl lg:w-full lg:mb-0 lg:grid-cols-4 lg:text-left">
-        <a
-          href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className={`mb-3 text-2xl font-semibold`}>
-            Docs{" "}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className={`m-0 max-w-[30ch] text-sm opacity-50`}>
-            Find in-depth information about Next.js features and API.
-          </p>
-        </a>
-
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800 hover:dark:bg-opacity-30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className={`mb-3 text-2xl font-semibold`}>
-            Learn{" "}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className={`m-0 max-w-[30ch] text-sm opacity-50`}>
-            Learn about Next.js in an interactive course with&nbsp;quizzes!
-          </p>
-        </a>
-
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className={`mb-3 text-2xl font-semibold`}>
-            Templates{" "}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className={`m-0 max-w-[30ch] text-sm opacity-50`}>
-            Explore starter templates for Next.js.
-          </p>
-        </a>
-
-        <a
-          href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className={`mb-3 text-2xl font-semibold`}>
-            Deploy{" "}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className={`m-0 max-w-[30ch] text-sm opacity-50 text-balance`}>
-            Instantly deploy your Next.js site to a shareable URL with Vercel.
-          </p>
-        </a>
-      </div>
-    </main>
-  );
+    </div>
+  )
 }
+
+export default page
