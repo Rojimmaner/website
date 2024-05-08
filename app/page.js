@@ -25,7 +25,7 @@ export function Example() {
         }),
       ]}
     >
-      
+
     </Carousel>
   )
 }
@@ -93,7 +93,7 @@ const Page = () => {
     boss.fromTo(".who2", { y: -200, opacity: 0 }, { y: 0, duration: 2, ease: "power3.out", opacity: 0.8 });
     boss.fromTo(".yes2", { x: -400, opacity: 0 }, { x: 0, duration: 2, ease: "power1.out", opacity: 0.8 });
     boss.fromTo(".yes3", { y: 0, opacity: 0 }, { y: 0, duration: 2, ease: "power3.out", opacity: 0.8 });
-   
+
     boss.to(".boox", {
       duration: 2,
       text: {
@@ -233,7 +233,7 @@ const Page = () => {
 
               <div className=" md:w-[600px]  text-white text-lg  ">
                 <p className='booox'>
-                  
+
                 </p>
               </div>
 
@@ -329,17 +329,18 @@ const Page = () => {
             <div className="col-span-3 row-start-3 w-full bg-transparent p-2 cursor-pointer relative inline-flex h-fit rounded-full border border-blue-100/20  outline-none ring-[blue-300] transition-colors after:absolute after:inset-0 after:-z-10 after:animate-pulse after:rounded-full after:bg-blue-100 after:bg-opacity-0 after:blur-lg after:transition-all after:duration-500 hover:border-blue-200/40 hover:text-blue-300 after:hover:bg-opacity-15 focus:ring-2">
               <textarea rows="2" name='message' onChange={(e) => setFormdata({ ...formdata, message: e.target.value })} placeholder='Message' className={`bg-transparent w-full r p-2 `}></textarea>
             </div>
-            <div className="mt-10 ">
-              <button className={`${Style.radBorder} text-lg  p-4 cursor-pointer relative inline-flex h-fit w-fit rounded-full border border-blue-100/20 bg-blue-200/10 outline-none ring-[blue-300] transition-colors after:absolute after:inset-0 after:-z-10 after:animate-pulse after:rounded-full after:bg-blue-100 after:bg-opacity-0 after:blur-md after:transition-all after:duration-500 hover:border-blue-200/40 hover:text-blue-300 after:hover:bg-opacity-15 focus:ring-2`} type='submit'>Enquire Now</button>
-            </div>
+            
           </div>
+          <div className="mt-10  w-full flex justify-center">
+              <button className={`${Style.radBorder} text-lg  p-4 cursor-pointer relative inline-flex h-fit  md:w-fit md:rounded-full border border-blue-100/20 bg-blue-200/10 outline-none ring-[blue-300] transition-colors after:absolute after:inset-0 after:-z-10 after:animate-pulse after:rounded-full after:bg-blue-100 after:bg-opacity-0 after:blur-md after:transition-all after:duration-500 hover:border-blue-200/40 hover:text-blue-300 after:hover:bg-opacity-15 focus:ring-2`} type='submit'>Enquire Now</button>
+            </div>
         </form>
 
       </div>
       <footer className="text-gray-600 body-font">
         <div className="container px-5 py-8 mx-auto flex items-center sm:flex-row flex-col">
           <a className="flex title-font font-medium items-center md:justify-start justify-center text-gray-900">
-            <img src="/NEW LOGO WHITE.png" alt="" className='w-20' />
+            <img src="/LOGOO.png" alt="" className='w-20' />
             {/* <span className="ml-3 text-xl">Tailblocks</span> */}
           </a>
           <p className="text-sm text-gray-500 sm:ml-4 sm:pl-4 sm:border-l-2 sm:border-gray-200 sm:py-2 sm:mt-0 mt-4">© 2024 Prerna -
