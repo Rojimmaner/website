@@ -262,7 +262,7 @@ const Page = () => {
             {/* <img src="/pen.png" alt="" /> */}
             <img src="/design1.png" alt="" className='' />
           </div>
-          <div className="md:yes2 md:absolute top-[410px] left-[630px] hidden md:block">
+          <div className="yes2 md:absolute top-[410px] left-[630px] hidden md:block">
             <img src="/Vector.png" alt="" />
           </div>
 
