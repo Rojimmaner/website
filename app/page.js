@@ -25,12 +25,12 @@ export function Example() {
         }),
       ]}
     >
-      // ...
+      
     </Carousel>
   )
 }
 
-const page = () => {
+const Page = () => {
 
   const [name, setName] = useState('');
   const [surname, setSurname] = useState('');
@@ -375,4 +375,4 @@ const page = () => {
   )
 }
 
-export default page
+export default Page
