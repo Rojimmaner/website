@@ -68,7 +68,7 @@ const Big = () => {
     booost.to(".booox", {
       duration: 5,
       text: {
-        value: "As a graphic designer, I specialize in turning concepts and ideas into eye-catching graphics. With a sharp eye for detail and a love of creativity, I seek to create unique and striking graphics that capture audiences and successfully deliver concepts. Whether it's branding, graphics, or digital media, I strive to bring innovation and visual perfection to every project I work on.",
+        value: "As a graphic designer, I specialize in turning concepts and ideas into eye-catching graphics. With a sharp eye for detail and a love of creativity, I seek to create unique and striking graphics that capture audiences and successfully deliver concepts. Whether it is branding, graphics, or digital media, I strive to bring innovation and visual perfection to every project I work on.",
 
         newClass: "",
         delimiter: " ",
@@ -309,7 +309,7 @@ const Big = () => {
               </div>
             </div>
             <form onSubmit={handleSubmitt} className={`${Style.skewr} text-xl w-full  text-white rounded-md px-16 py-5`}>
-              <h2 className='p-2 mx-4'>Let's Work Together</h2>
+              <h2 className='p-2 mx-4'>Let us Work Together</h2>
               <div className={`grid grid-cols-3  gap-4  p-2`}>
                 <div className={` w-full bg-transparent p-2 cursor-pointer relative inline-flex h-fit rounded-full border border-blue-100/20  outline-none ring-[blue-300] transition-colors after:absolute after:inset-0 after:-z-10 after:animate-pulse after:rounded-full after:bg-blue-100 after:bg-opacity-0 after:blur-lg after:transition-all after:duration-500 hover:border-blue-200/40 hover:text-blue-300 after:hover:bg-opacity-15 focus:ring-2 `}>
                   <input type="text" name='name' onChange={(e) => setFormdata({ ...formdata, name: e.target.value })} placeholder='Name' className={`w-full bg-transparent p-2 focus:outline-none`} />
