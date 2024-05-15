@@ -11,3 +11,24 @@
 .iframeCar{
     border: 1px solid rgba(0, 0, 0, 0.1);
 }
+
+/* styles.module.css */
+
+.bigContainer {
+    display: block;
+  }
+  
+  .smallContainer {
+    display: none;
+  }
+  
+  @media (max-width: 768px) {
+    .bigContainer {
+      display: none;
+    }
+  
+    .smallContainer {
+      display: block;
+    }
+  }
+  
