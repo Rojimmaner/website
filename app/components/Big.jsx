@@ -242,11 +242,11 @@ const Big = () => {
 
                   <div className="flex flex-row items-end justify-between  w-full ">
                     <div className="rm">
-                      <img src="/rojim.png" alt="" className='' />
+                      <img src="/image 3.png" alt="" className='h-96' />
                     </div>
                     <div className="flex flex-col items-end  md:gap-[70px]  justify-between">
                       <div className="dw">
-                        <a download href='/PramodKesarkar.pdf' className='text-[28px] text-white p-4 cursor-pointer relative inline-flex h-fit w-fit rounded-full border border-blue-100/20 bg-blue-200/10 outline-none ring-[blue-300] transition-colors after:absolute after:inset-0 after:-z-10 after:animate-pulse after:rounded-full after:bg-blue-100 after:bg-opacity-0 after:blur-md after:transition-all after:duration-500 hover:border-blue-200/40 hover:text-blue-300 after:hover:bg-opacity-15 focus:ring-2 '>Download CV</a>
+                        <a download href='/rojim.pdf' className='text-[28px] text-white p-4 cursor-pointer relative inline-flex h-fit w-fit rounded-full border border-blue-100/20 bg-blue-200/10 outline-none ring-[blue-300] transition-colors after:absolute after:inset-0 after:-z-10 after:animate-pulse after:rounded-full after:bg-blue-100 after:bg-opacity-0 after:blur-md after:transition-all after:duration-500 hover:border-blue-200/40 hover:text-blue-300 after:hover:bg-opacity-15 focus:ring-2 '>Download CV</a>
                       </div>
                       <div className="">
                         <h2 className='boox text-[100px]   text-center  font-black text-white  leading-[72px]'></h2>
@@ -323,11 +323,11 @@ const Big = () => {
                 <div className="col-span-3 w-full bg-transparent p-2 cursor-pointer relative inline-flex h-fit rounded-full border border-blue-100/20  outline-none ring-[blue-300] transition-colors after:absolute after:inset-0 after:-z-10 after:animate-pulse after:rounded-full after:bg-blue-100 after:bg-opacity-0 after:blur-lg after:transition-all after:duration-500 hover:border-blue-200/40 hover:text-blue-300 after:hover:bg-opacity-15 focus:ring-2 ">
                   <select className={`bg-transparent w-full p-2 focus:outline-none`} defaultValue={'nothing'} onChange={(e) => setFormdata({ ...formdata, service: e.target.value })} name='service'>
                     <option value="nothing" className='bg-[#021F3F]' disabled >Choose Service</option>
-                    <option value="Graphic Design" className='bg-[#021F3F]'>Graphic Design</option>
-                    <option value="Motion Graphics" className='bg-[#021F3F]'>Motion Graphics</option>
-                    <option value="Video Editing" className='bg-[#021F3F]'>Video Editing</option>
-                    <option value="Illustrations" className='bg-[#021F3F]'>Illustrations</option>
-                    <option value="3D Models" className='bg-[#021F3F]'>3D Models</option>
+                    <option value="Social Media Graphics" className='bg-[#021F3F]'>Social Media Graphics</option>
+                    <option value="Banner Design" className='bg-[#021F3F]'>Banner Design</option>
+                    <option value="Logo Design" className='bg-[#021F3F]'>Logo Design</option>
+                    <option value="Advertisement Design" className='bg-[#021F3F]'>Advertisement Design</option>
+                    <option value="Image Editing" className='bg-[#021F3F]'>Image Editing</option>
                   </select>
                 </div>
                 <div className="col-span-3 row-start-3 w-full bg-transparent p-2 cursor-pointer relative inline-flex h-fit rounded-full border border-blue-100/20  outline-none ring-[blue-300] transition-colors after:absolute after:inset-0 after:-z-10 after:animate-pulse after:rounded-full after:bg-blue-100 after:bg-opacity-0 after:blur-lg after:transition-all after:duration-500 hover:border-blue-200/40 hover:text-blue-300 after:hover:bg-opacity-15 focus:ring-2 ">
@@ -348,7 +348,7 @@ const Big = () => {
                 {/* <span className="ml-3 text-xl">Tailblocks</span> */}
               </a>
               <p className="text-sm text-gray-500 sm:ml-4 sm:pl-4 sm:border-l-2 sm:border-gray-200 sm:py-2 sm:mt-0 mt-4">© 2024 -
-                <a href="#" className="text-gray-600 ml-1" rel="noopener noreferrer" target="_blank">Developed by Prerna Kangtani</a>
+                <a href="https://prerna-portfolio-seven.vercel.app/" className="text-gray-600 ml-1" rel="noopener noreferrer" target="_blank">Designed and Developed by Prerna Kangtani</a>
               </p>
               <span className="inline-flex sm:ml-auto sm:mt-0 mt-4 justify-center sm:justify-start">
                 <a className="ml-3 text-gray-500" href='https://www.youtube.com/@rojimgaming' target='_blank'>
