@@ -12,10 +12,10 @@ const transporter = nodemailer.createTransport({
 // mail to my self
 async function main(name, email, message, phone, service) {
     const info = await transporter.sendMail({
-        from: `Pramod Kesarkar <hello.pramod.dev@gmail.com>`, 
+        from: `Rojim Maner <rmgraphics07@gmail.com>`, 
         to: `${email}`, 
         subject: `Thank you for contacting me, ${name}`, 
-        html: `<p style="font-family:Arial, sans-serif;font-size:16px;">Thank you for reaching out to me. <br><br> I have received your message and will get back to you soon.<br><br>Have a great day!<br><br>Best Regards,<br>Pramod</p>`, 
+        html: `<p style="font-family:Arial, sans-serif;font-size:16px;">Thank you for reaching out to me. <br><br> I have received your message and will get back to you soon.<br><br>Have a great day!<br><br>Best Regards,<br>Rojim</p>`, 
     });
 
     const info2 = await transporter.sendMail({
